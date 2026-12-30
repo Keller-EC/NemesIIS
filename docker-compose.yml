@@ -1,0 +1,19 @@
+services:
+  vuln:
+    build: ./lab
+    container_name: cve-2026-142748-vuln
+    environment:
+      MODE: vuln
+      MACHINE: LAB-IIS
+    ports:
+      - "127.0.0.1:18090:80"
+    restart: unless-stopped
+
+  patched:
+    build: ./lab
+    container_name: cve-2026-142748-patched
+    environment:
+      MODE: patched
+    ports:
+      - "127.0.0.1:18091:80"
+    restart: unless-stopped
